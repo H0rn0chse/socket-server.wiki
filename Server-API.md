@@ -40,7 +40,7 @@ Does a lookup on `process.env.PORT` and casts the value to a number. if `process
 ### options.host (default: '0.0.0.0' || 'localhost')
 if `process.env.PORT` is set `'0.0.0.0'` is used if not `'localhost'` is used instead. The option set by the user overrules this default behavior.
 
-### options.publicPaths (default: [["/client", "/"]])
+### options.publicPaths (default: [<area>["/client", "/"]])
 Defines the path mappings which are used for the static serve of express. The first argument is relative to `options.root`. The second argument gives the route which is exposed to `host:port`. For the route `'/'` the file `index.html` is set as default file. If you don't want to use the root mechanic you have to set `options.root` to `false` and provide absolute paths within the first argument of `options.publicPaths`. Be aware that the default value for this option does not adapt to `options.root` set to `false`.
 
 ### options.root (default: description)
