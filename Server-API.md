@@ -31,19 +31,24 @@ Each communicated message belongs to a `channel`. Each `WebSocket` can listen to
 
 # Documentation
 
-## startServer (options)
+## startServer
+**startServer (options)**<br>
 Starts the server with the options given.
 
-### options.port (default: process.env.PORT || 8080)
+### options.port
+**(default: process.env.PORT || 8080)**<br>
 Does a lookup on `process.env.PORT` and casts the value to a number. if `process.env.PORT` is not set `8080` is used instead. The option set by the user overrules this default behavior.
 
-### options.host (default: '0.0.0.0' || 'localhost')
+### options.host
+**(default: '0.0.0.0' || 'localhost')**<br>
 if `process.env.PORT` is set `'0.0.0.0'` is used if not `'localhost'` is used instead. The option set by the user overrules this default behavior.
 
-### options.publicPaths (default: [<area>["/client", "/"]])
+### options.publicPaths
+**(default: [<area>["/client", "/"]])**<br>
 Defines the path mappings which are used for the static serve of express. The first argument is relative to `options.root`. The second argument gives the route which is exposed to `host:port`. For the route `'/'` the file `index.html` is set as default file. If you don't want to use the root mechanic you have to set `options.root` to `false` and provide absolute paths within the first argument of `options.publicPaths`. Be aware that the default value for this option does not adapt to `options.root` set to `false`.
 
-### options.root (default: description)
+### options.root
+**(default: see description)**<br>
 Sets the root which is used for the first part of each path of `publicPaths`. Assumes that this module is installed within `node_modules` (root = **projectRoot**\node_modules\\@h0rn0chse\socket-server\src). When set to `false` you have to provide the first part as absolute path.
 
 ```javascript
@@ -56,10 +61,12 @@ startServer({
 // => C:/demo/index.html is the default file when calling localhost:3000
 ```
 
-## startCustomServer (customAdapter)
+## startCustomServer
+**startCustomServer (customAdapter)**<br>
 Sets the custom adapter and calls `startServer`. For more details see [How to implement Custom Adapters](./How-to-implement-Custom-Adapters).
 
-## registerSocketHandler (channel, callback, [scope])
+## registerSocketHandler
+**registerSocketHandler (channel, callback, [scope])**<br>
 Registers a `callback` with a certain `scope` to a WebSocket message `channel`.
 The argument combination can only be registered once. When the channel is matched the `callback` is bound to the `scope` and called with the arguments `ws`, `data`, `uuid`.
 ### callback<area>.ws
@@ -74,11 +81,13 @@ registerSocketHandler("foo", function (ws, data, uuid) {
 }, {})
 ```
 
-## unregisterSocketHandler (channel, callback, [scope])
+## unregisterSocketHandler
+**unregisterSocketHandler (channel, callback, [scope])**<br>
 Unregisters a `callback` with a certain `scope` from a WebSocket message `channel`. Make sure to call `unregisterSocketHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerSocketHandler`.
 For more details see `registerSocketHandler`.
 
-## registerXhrHandler (method, path, callback, [scope])
+## registerXhrHandler
+**registerXhrHandler (method, path, callback, [scope])**<br>
 Registers a `callback` with a certain `scope` to a xhr `method` and `path` combination.
 The argument combination can only be registered once. When the method and path is matched the `callback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith).
 ### callback.req
@@ -96,18 +105,23 @@ registerXhrHandler("get", "/foo", function (req, res, token) {
 // Does also match /foobar and /foo/bar
 ```
 
-## unregisterXhrHandler (method, path, callback, [scope])
+## unregisterXhrHandler
+**unregisterXhrHandler (method, path, callback, [scope])**<br>
 Unregisters a `callback` with a certain `scope` from a xhr `method` and `path` combination. Make sure to call `unregisterXhrHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerXhrHandler`.
 For more details see `registerXhrHandler`
 
-## subscribe (ws, topic)
+## subscribe
+**subscribe (ws, topic)**<br>
 Subscribes a WebSocket to a `topic`. A WebSocket can only subscribe once to a `topic`. You can notify all WebSockets listening to a topic by calling `publish`.
 
-## unsubscribe (ws, topic)
+## unsubscribe
+**unsubscribe (ws, topic)**<br>
 Unsubscribes a WebSocket from a `topic`. It won't recieve any updates for this `topic`.
 
-## publish (topic, channel, data)
+## publish
+**publish (topic, channel, data)**<br>
 Publishes a message to all WebSockets listening to a `topic`.
 
-## send (ws, channel, data)
+## send
+**send (ws, channel, data)**<br>
 Sends a message to the WebSocket specified. The `data` is required to be a object. It gets automatically stringifed before send. See for more information: [WebSocket communication](#webSocket-communication).
