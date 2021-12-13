@@ -66,14 +66,14 @@ startServer({
 Sets the custom adapter and calls `startServer`. For more details see [How to implement Custom Adapters](./How-to-implement-Custom-Adapters).
 
 ## registerSocketHandler
-**registerSocketHandler (channel, callback, [scope])**<br>
-Registers a `callback` with a certain `scope` to a WebSocket message `channel`.
-The argument combination can only be registered once. When the channel is matched the `callback` is bound to the `scope` and called with the arguments `ws`, `data`, `uuid`.
-### callback<area>.ws
+**registerSocketHandler (channel, socketCallback, [scope])**<br>
+Registers a `socketCallback` with a certain `scope` to a WebSocket message `channel`.
+The argument combination can only be registered once. When the channel is matched the `socketCallback` is bound to the `scope` and called with the arguments `ws`, `data`, `uuid`.
+### socketCallback<area>.ws
 The WebSocket object. This can either be used for lower level usages or with the APIs provided: `send`, `subscribe`, `unsubscribe`.
-### callback.data
+### socketCallback.data
 The already parsed data sent by the WebSocket.
-### callback.uuid
+### socketCallback.uuid
 The unique identifier of the WebSocket. Each WebSocket recieves a unique identifier on connect.
 ```javascript
 registerSocketHandler("foo", function (ws, data, uuid) {
@@ -82,19 +82,19 @@ registerSocketHandler("foo", function (ws, data, uuid) {
 ```
 
 ## unregisterSocketHandler
-**unregisterSocketHandler (channel, callback, [scope])**<br>
-Unregisters a `callback` with a certain `scope` from a WebSocket message `channel`. Make sure to call `unregisterSocketHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerSocketHandler`.
+**unregisterSocketHandler (channel, socketCallback, [scope])**<br>
+Unregisters a `socketCallback` with a certain `scope` from a WebSocket message `channel`. Make sure to call `unregisterSocketHandler` with the same `scope` (reference) and `socketCallback` (reference) like you've called `registerSocketHandler`.
 For more details see `registerSocketHandler`.
 
 ## registerXhrHandler
-**registerXhrHandler (method, path, callback, [scope])**<br>
-Registers a `callback` with a certain `scope` to a xhr `method` and `path` combination.
-The argument combination can only be registered once. When the method and path is matched the `callback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith).
-### callback.req
+**registerXhrHandler (method, path, xhrCallback, [scope])**<br>
+Registers a `xhrCallback` with a certain `scope` to a xhr `method` and `path` combination.
+The argument combination can only be registered once. When the method and path is matched the `xhrCallback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith).
+### xhrCallback.req
 The express js Request object [Documentation](https://expressjs.com/de/api.html#req)
-### callback.res
+### xhrCallback.res
 The express js Response object [Documentation](https://expressjs.com/de/api.html#res)
-### callback.token
+### xhrCallback.token
 The token attached by the client as `Authorization` Request Header or null.
 
 ```javascript
@@ -106,8 +106,8 @@ registerXhrHandler("get", "/foo", function (req, res, token) {
 ```
 
 ## unregisterXhrHandler
-**unregisterXhrHandler (method, path, callback, [scope])**<br>
-Unregisters a `callback` with a certain `scope` from a xhr `method` and `path` combination. Make sure to call `unregisterXhrHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerXhrHandler`.
+**unregisterXhrHandler (method, path, xhrCallback, [scope])**<br>
+Unregisters a `xhrCallback` with a certain `scope` from a xhr `method` and `path` combination. Make sure to call `unregisterXhrHandler` with the same `scope` (reference) and `xhrCallback` (reference) like you've called `registerXhrHandler`.
 For more details see `registerXhrHandler`
 
 ## subscribe
