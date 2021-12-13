@@ -1,0 +1,1 @@
+Details about how to use this with Custom Adapters
