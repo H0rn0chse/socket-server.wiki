@@ -1,1 +1,113 @@
-Welcome to the socket-server wiki!
+
+# Basics
+
+## WebSocket communication
+The WebSocket path is hardcoded to `'/ws'`. The API assumes that only JSON is transferred via the WebSockets and no native types or buffers. In addition the WebSocket payload should always contain the fields `data` and `channel`. The APIs `send` and `publish` already handle the stringify and parse. The communication on server side is built around the `channels` and `topics`.
+```javascript
+// Client
+const ws = new WebSocket(`ws://localhost:8080/ws`);
+ws.onopen = () => {
+    const payload = {
+        channel: "ping",
+        data: {
+            foo: "bar"
+        }
+    }
+    ws.send(JSON.stringify(payload))
+};
+```
+```javascript
+// Server
+registerSocketHandler("ping", function (ws, data, uuid) {
+    const response = {
+        foo: data.foo
+    };
+    send(ws, "pong", response);
+}, {})
+```
+
+### Channels and Topics
+Each communicated message belongs to a `channel`. Each `WebSocket` can listen to multiple `topics`. With `publish` you can notify every WebSocket listening to a specific `topic`. With this you can build for example chat rooms.
+
+# Documentation
+
+## startServer (options)
+Starts the server with the options given.
+
+### options.port (default: process.env.PORT || 8080)
+Does a lookup on `process.env.PORT` and casts the value to a number. if `process.env.PORT` is not set `8080` is used instead. The option set by the user overrules this default behavior.
+
+### options.host (default: '0.0.0.0' || 'localhost')
+if `process.env.PORT` is set `'0.0.0.0'` is used if not `'localhost'` is used instead. The option set by the user overrules this default behavior.
+
+### options.publicPaths (default: [["/client", "/"]])
+Defines the path mappings which are used for the static serve of express. The first argument is relative to `options.root`. The second argument gives the route which is exposed to `host:port`. For the route `'/'` the file `index.html` is set as default file. If you don't want to use the root mechanic you have to set `options.root` to `false` and provide absolute paths within the first argument of `options.publicPaths`. Be aware that the default value for this option does not adapt to `options.root` set to `false`.
+
+### options.root (default: description)
+Sets the root which is used for the first part of each path of `publicPaths`. Assumes that this module is installed within `node_modules` (root = **projectRoot**\node_modules\\@h0rn0chse\socket-server\src). When set to `false` you have to provide the first part as absolute path.
+
+```javascript
+startServer({
+    port: 3000
+    host: "localhost",
+    publicPaths: [["/demo", "/"]],
+    root: "C:/"
+})
+// => C:/demo/index.html is the default file when calling localhost:3000
+```
+
+## startCustomServer (customAdapter)
+Sets the custom adapter and calls `startServer`. For more details see [How to implement Custom Adapters](./How-to-implement-Custom-Adapters).
+
+## registerSocketHandler (channel, callback, [scope])
+Registers a `callback` with a certain `scope` to a WebSocket message `channel`.
+The argument combination can only be registered once. When the channel is matched the `callback` is bound to the `scope` and called with the arguments `ws`, `data`, `uuid`.
+### callback<area>.ws
+The WebSocket object. This can either be used for lower level usages or with the APIs provided: `send`, `subscribe`, `unsubscribe`.
+### callback.data
+The already parsed data sent by the WebSocket.
+### callback.uuid
+The unique identifier of the WebSocket. Each WebSocket recieves a unique identifier on connect.
+```javascript
+registerSocketHandler("foo", function (ws, data, uuid) {
+    // handler logic
+}, {})
+```
+
+## unregisterSocketHandler (channel, callback, [scope])
+Unregisters a `callback` with a certain `scope` from a WebSocket message `channel`. Make sure to call `unregisterSocketHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerSocketHandler`.
+For more details see `registerSocketHandler`.
+
+## registerXhrHandler (method, path, callback, [scope])
+Registers a `callback` with a certain `scope` to a xhr `method` and `path` combination.
+The argument combination can only be registered once. When the method and path is matched the `callback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith).
+### callback.req
+The express js Request object [Documentation](https://expressjs.com/de/api.html#req)
+### callback.res
+The express js Response object [Documentation](https://expressjs.com/de/api.html#res)
+### callback.token
+The token attached by the client as `Authorization` Request Header or null.
+
+```javascript
+registerXhrHandler("get", "/foo", function (req, res, token) {
+    // handler logic
+}, {});
+
+// Does also match /foobar and /foo/bar
+```
+
+## unregisterXhrHandler (method, path, callback, [scope])
+Unregisters a `callback` with a certain `scope` from a xhr `method` and `path` combination. Make sure to call `unregisterXhrHandler` with the same `scope` (reference) and `callback` (reference) like you've called `registerXhrHandler`.
+For more details see `registerXhrHandler`
+
+## subscribe (ws, topic)
+Subscribes a WebSocket to a `topic`. A WebSocket can only subscribe once to a `topic`. You can notify all WebSockets listening to a topic by calling `publish`.
+
+## unsubscribe (ws, topic)
+Unsubscribes a WebSocket from a `topic`. It won't recieve any updates for this `topic`.
+
+## publish (topic, channel, data)
+Publishes a message to all WebSockets listening to a `topic`.
+
+## send (ws, channel, data)
+Sends a message to the WebSocket specified. The `data` is required to be a object. It gets automatically stringifed before send. See for more information: [WebSocket communication](#webSocket-communication).
