@@ -51,6 +51,10 @@ Defines the path mappings which are used for the static serve of express. The fi
 **(default: see description)**<br>
 Sets the root which is used for the first part of each path of `publicPaths`. Assumes that this module is installed within `node_modules` (root = **projectRoot**\node_modules\\@h0rn0chse\socket-server\src). When set to `false` you have to provide the first part as absolute path.
 
+### options.useClientHandler
+**(default: false)**<br>
+When set to true extra routes are added to `options.publicPaths`. This enables the client side usage of the [Client API](./Client-API).
+
 ```javascript
 startServer({
     port: 3000
