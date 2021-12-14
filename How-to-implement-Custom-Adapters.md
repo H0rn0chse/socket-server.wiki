@@ -1,5 +1,5 @@
 # Intro
-You can build your own adapter to enhance the behavior of the default adapter or to have a customn implementation of the WebSocket and Xhr requests. Please be aware that this might also invalidate parts of the [Server API](./Server-API). For an example custom implementation see [test_custom.js](../demo/test_custom.js).
+You can build your own adapter to enhance the behavior of the default adapter or to have a customn implementation of the WebSocket and Xhr requests. Please be aware that this might also invalidate parts of the [Server API](./Server-API). For an example custom implementation see [test_custom.js](../blob/main/demo/test_custom.js).
 
 ## Available Classes
 You might use some internal classes which are exposed on the module.
@@ -30,7 +30,7 @@ It's best practice to only extend the DefaultAdapter class whenever possible. It
 
 # Classes
 ## DefaultAdapter
-[Implementation](../src/DefaultAdapter.js)
+[Implementation](../blob/main/src/DefaultAdapter.js)
 
 This adapter extends the [AdapterBase](#adapterbase) and is based on the node modules `ws` and `express`. The default adapter binds to the handler provided by the [AdapterBase](#adapterbase). it also uses the [TopicManager](#topicmanager) to implement `publish`, `subscribe` and `unsubscribe`.
 
@@ -39,10 +39,10 @@ This adapter extends the [AdapterBase](#adapterbase) and is based on the node mo
  * handleSocketMessage
  * handleSocketClose
 
-You can easily extend the DefaultAdapter see: [test_custom.js](../demo/test_custom.js).
+You can easily extend the DefaultAdapter see: [test_custom.js](../blob/main/demo/test_custom.js).
 
 ## AdapterBase
-[Implementation](../src/AdapterBase.js)
+[Implementation](../blob/main/src/AdapterBase.js)
 
 The AdapterBase implements some of the required methods in a generic way and requires only a few extensions. It provides some handler to ease the callback handling. It also does the `uuid` assignment for WebSockets and the `Authorization` token lookup on XHR requests. The WebSocket is required to be modified by the AdapterBase to assign the id.
 ### Handler
@@ -63,6 +63,6 @@ Those methods are required to be implemented by the adapter:
 
  The methods `publish`, `subscribe` and `unsubscribe` can be easily implemented by the [TopicManager](#topicmanager).
 ## TopicManager
-[Implementation](../src/TopicManager.js)
+[Implementation](../blob/main/src/TopicManager.js)
 
 The TopicManager implements the handling (`publish`, `subscribe` and `unsubscribe`) in a adapter unspecifc way. These allow WebSocket chat rooms.
