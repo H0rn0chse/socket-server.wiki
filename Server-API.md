@@ -1,5 +1,5 @@
 
-# Basics
+# Intro
 
 ## WebSocket communication
 The WebSocket path is hardcoded to `'/ws'`. The API assumes that only JSON is transferred via the WebSockets and no native types or buffers. In addition the WebSocket payload should always contain the fields `data` and `channel`. The APIs `send` and `publish` already handle the stringify and parse. The communication on server side is built around the `channels` and `topics`.
@@ -72,7 +72,7 @@ The argument combination can only be registered once. When the channel is matche
 ### socketCallback<area>.ws
 The WebSocket object. This can either be used for lower level usages or with the APIs provided: `send`, `subscribe`, `unsubscribe`.
 ### socketCallback.data
-The already parsed data sent by the WebSocket.
+The already parsed data sent by the WebSocket. This object should not be altered to avoid side effects!
 ### socketCallback.uuid
 The unique identifier of the WebSocket. Each WebSocket recieves a unique identifier on connect.
 ```javascript
@@ -89,7 +89,7 @@ For more details see `registerSocketHandler`.
 ## registerXhrHandler
 **registerXhrHandler (method, path, xhrCallback, [scope])**<br>
 Registers a `xhrCallback` with a certain `scope` to a xhr `method` and `path` combination.
-The argument combination can only be registered once. When the method and path is matched the `xhrCallback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith).
+The argument combination can only be registered once. When the method and path is matched the `xhrCallback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith). In case no `xhrCallback` was matched or all have failed the server responses with a 404. The `xhrCallback` can also be asynchronous.
 ### xhrCallback.req
 The express js Request object [Documentation](https://expressjs.com/de/api.html#req)
 ### xhrCallback.res
