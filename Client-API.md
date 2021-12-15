@@ -20,7 +20,7 @@ registerSocketHandler("socketId", (data) => {
 ```
 
 you can find a working example here
- * [server](../blob/main/demo/test_custom.js)
+ * [server](../blob/main/demo/test_handler.js)
  * [client](../blob/main/demo/client_handler)
 
 ## Client WebSocket
