@@ -7,6 +7,7 @@ You might use some internal classes which are exposed on the module.
  * [AdapterBase](#adapterbase)
  * [TopicManager](#topicmanager)
 ```javascript
+// Server
 import { DefaultAdapter, AdapterBase, TopicManager } from "@h0rn0chse/socket-server";
 ```
 

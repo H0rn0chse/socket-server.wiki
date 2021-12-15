@@ -2,7 +2,7 @@
 # Intro
 
 ## WebSocket communication
-The WebSocket path is hardcoded to `'/ws'`. The API assumes that only JSON is transferred via the WebSockets and no native types or buffers. In addition the WebSocket payload should always contain the fields `data` and `channel`. The APIs `send` and `publish` already handle the stringify and parse. The communication on server side is built around the `channels` and `topics`.
+The WebSocket path is hardcoded to `'/ws'`. The API assumes that only JSON is transferred via the WebSockets and no native types or buffers. In addition the WebSocket payload should always contain the fields `data` and `channel`. The APIs `send` and `publish` already handle the stringify and parse. The communication on server side is built around the `channels` and `topics`. You might also checkout the [Client API](./Client-API).
 ```javascript
 // Client
 const ws = new WebSocket(`ws://localhost:8080/ws`);
@@ -35,6 +35,17 @@ Each communicated message belongs to a `channel`. Each `WebSocket` can listen to
 **startServer (options)**<br>
 Starts the server with the options given.
 
+```javascript
+// Server
+startServer({
+    port: 3000
+    host: "localhost",
+    publicPaths: [["/demo", "/"]],
+    root: "C:/",
+    useClientHandler: true
+})
+// => C:/demo/index.html is the default file when calling localhost:3000
+```
 ### options.port
 **(default: process.env.PORT || 8080)**<br>
 Does a lookup on `process.env.PORT` and casts the value to a number. if `process.env.PORT` is not set `8080` is used instead. The option set by the user overrules this default behavior.
@@ -53,16 +64,19 @@ Sets the root which is used for the first part of each path of `publicPaths`. As
 
 ### options.useClientHandler
 **(default: false)**<br>
-When set to true extra routes are added to `options.publicPaths`. This enables the client side usage of the [Client API](./Client-API).
+When set to true extra routes are added to `options.publicPaths`. This enables the client side usage of the [Client API](./Client-API). You might add those routes manually for custom adapters:
+ * ["/src/client", "/socket-server"]
+ * ["/src/shared", "/socket-server"]
 
 ```javascript
-startServer({
-    port: 3000
-    host: "localhost",
-    publicPaths: [["/demo", "/"]],
-    root: "C:/"
-})
-// => C:/demo/index.html is the default file when calling localhost:3000
+// Client
+import { request, setWebSocketOptions, send, registerSocketHandler } from "./socket-server/handler.js";
+
+request("GET", "/data/blob").then(console.log);
+
+registerSocketHandler("socketId", (data) => {
+    console.log("socketId", data);
+});
 ```
 
 ## startCustomServer
