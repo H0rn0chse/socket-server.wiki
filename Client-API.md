@@ -2,7 +2,7 @@
 
 ```javascript
 // Server
-import { startServer } from "../index.js";
+import { startServer } from "@h0rn0chse/socket-server";
 
 startServer({
     useClientHandler: true
