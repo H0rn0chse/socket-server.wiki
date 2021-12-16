@@ -27,7 +27,7 @@ you can find a working example here
 With `send` and `setWebSocketOptions` a WebSocket gets created. This WebSocket does respect the current protocol (http/ https). It gets created `ws://{location.origin}/ws` which is the default path of the server. With the creation of the WebSocket a keepAlive mechanism is triggered (See [Keep Alive](#keep-alive)).
 
 ## Keep Alive
-WebSockets time out. To keep WebSockets open the browser has to send pings to the server. This is handled by the keepAlive mechanism ([setWebSocketOptions](#optionskeepalive)). You can configure the time for each ping and the maximum ping time. Each action in the browser restarts the timer. You can disable this behavior ([setWebSocketOptions](#optionskeepalive)).
+WebSockets time out. To keep WebSockets open the browser has to send pings to the server. This is handled by the keepAlive mechanism ([setWebSocketOptions](#optionskeepalive)). You can configure the time for each ping and the maximum ping time. Each action in the browser restarts the timer. You can disable this behavior ([setWebSocketOptions](#optionskeepalive)). The ping is sent via the channel `keep-alive` with no data.
 
 # Documentation
 
