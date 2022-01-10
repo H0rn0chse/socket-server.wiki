@@ -80,3 +80,7 @@ Starts a XHR request with `method` to a `path` with `headers` and the `body`. Th
 ## setToken
 **setToken (newToken)**<br>
 Sets `newToken` as new token for the `Authorization` header of XHR requests.
+
+## getToken
+**getToken ()**<br>
+Returns the current `xhr-token` used for the `Authorization` header in XHR requests.
