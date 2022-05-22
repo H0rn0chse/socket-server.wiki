@@ -84,7 +84,7 @@ registerSocketHandler("socketId", (data) => {
 Sets the custom adapter and calls `startServer`. For more details see [How to implement Custom Adapters](./How-to-implement-Custom-Adapters).
 
 ## registerSocketHandler
-**registerSocketHandler (channel, socketCallback, [scope])**<br>
+**async registerSocketHandler (channel, socketCallback, [scope])**<br>
 Registers a `socketCallback` with a certain `scope` to a WebSocket message `channel`.
 The argument combination can only be registered once. When the channel is matched the `socketCallback` is bound to the `scope` and called with the arguments `ws`, `data`, `uuid`.
 ### socketCallback<area>.ws
@@ -100,12 +100,12 @@ registerSocketHandler("foo", function (ws, data, uuid) {
 ```
 
 ## unregisterSocketHandler
-**unregisterSocketHandler (channel, socketCallback, [scope])**<br>
+**async unregisterSocketHandler (channel, socketCallback, [scope])**<br>
 Unregisters a `socketCallback` with a certain `scope` from a WebSocket message `channel`. Make sure to call `unregisterSocketHandler` with the same `scope` (reference) and `socketCallback` (reference) like you've called `registerSocketHandler`.
 For more details see `registerSocketHandler`.
 
 ## registerXhrHandler
-**registerXhrHandler (method, path, xhrCallback, [scope])**<br>
+**async registerXhrHandler (method, path, xhrCallback, [scope])**<br>
 Registers a `xhrCallback` with a certain `scope` to a xhr `method` and `path` combination.
 The argument combination can only be registered once. When the method and path is matched the `xhrCallback` is bound to the `scope` and called with the arguments `req`, `res`, `token`. The path gets matched with [startsWith](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith). In case no `xhrCallback` was matched or all have failed the server responses with a 404. The `xhrCallback` can also be asynchronous.
 ### xhrCallback.req
@@ -124,7 +124,7 @@ registerXhrHandler("get", "/foo", function (req, res, token) {
 ```
 
 ## unregisterXhrHandler
-**unregisterXhrHandler (method, path, xhrCallback, [scope])**<br>
+**async unregisterXhrHandler (method, path, xhrCallback, [scope])**<br>
 Unregisters a `xhrCallback` with a certain `scope` from a xhr `method` and `path` combination. Make sure to call `unregisterXhrHandler` with the same `scope` (reference) and `xhrCallback` (reference) like you've called `registerXhrHandler`.
 For more details see `registerXhrHandler`
 
